@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Samantha's Calculator Project</title>
+    <style>
+        body {
+            background-color: #EDD7F7; 
+            font-family: "Helvetica", sans-serif; 
+            text-align: center;
+        }
+
+        .myCalc {
+            background-color: #ffc0cb;
+            border: 5px solid #ff69b4;
+            margin-top: 50px;
+            padding: 20px;
+            display: inline-block; 
+            border-radius: 20px;
+        }
+
+        .display-style {
+            width: 250px;
+            height: 40px;
+            font-size: 20px;
+            margin-bottom: 10px;
+            border: 2px solid white;
+        }
+
+    
+        .button {
+            width: 55px;
+            height: 45px;
+            background-color: white;
+            color: hotpink;
+            font-weight: bold;
+            border-radius: 5px;
+            margin: 2px;
+        }
+
+        .button-op {
+            background-color: #fff0f5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Samantha's Calculator</h1>
+
+    <div class="myCalc">
+        <form name="sciCalc">
+            <input type="text" name="screen" class="display-style" readonly>
+            <br>
+
+            <table align="center">
+                <tr>
+                    <td><input type="button" value="1/x" class="button" onclick="sciCalc.screen.value = 1 / sciCalc.screen.value"></td>
+                    <td><input type="button" value="x2" class="button" onclick="sciCalc.screen.value = sciCalc.screen.value * sciCalc.screen.value"></td>
+                    <td><input type="button" value="%" class="button" onclick="sciCalc.screen.value = sciCalc.screen.value / 100"></td>
+                    <td><input type="button" value="C" class="button" onclick="sciCalc.screen.value = ''" style="color:red;"></td>
+                </tr>
+                <tr>
+                    <td><input type="button" value="7" class="button" onclick="sciCalc.screen.value += '7'"></td>
+                    <td><input type="button" value="8" class="button" onclick="sciCalc.screen.value += '8'"></td>
+                    <td><input type="button" value="9" class="button" onclick="sciCalc.screen.value += '9'"></td>
+                    <td><input type="button" value="/" class="button button-op" onclick="sciCalc.screen.value += '/'"></td>
+                </tr>
+                <tr>
+                    <td><input type="button" value="4" class="button" onclick="sciCalc.screen.value += '4'"></td>
+                    <td><input type="button" value="5" class="button" onclick="sciCalc.screen.value += '5'"></td>
+                    <td><input type="button" value="6" class="button" onclick="sciCalc.screen.value += '6'"></td>
+                    <td><input type="button" value="*" class="button button-op" onclick="sciCalc.screen.value += '*'"></td>
+                </tr>
+                
+                <tr>
+                   
+                </tr>
+
+                <tr>
+                    <td><input type="button" value="1" class="button" onclick="sciCalc.screen.value += '1'"></td>
+                    <td><input type="button" value="2" class="button" onclick="sciCalc.screen.value += '2'"></td>
+                    <td><input type="button" value="3" class="button" onclick="sciCalc.screen.value += '3'"></td>
+                    <td><input type="button" value="-" class="button button-op" onclick="sciCalc.screen.value += '-'"></td>
+                </tr>
+                <tr>
+                    <td><input type="button" value="0" class="button" onclick="sciCalc.screen.value += '0'"></td>
+                    <td><input type="button" value="." class="button" onclick="sciCalc.screen.value += '.'"></td>
+                    <td><input type="button" value="=" class="button" onclick="sciCalc.screen.value = eval(sciCalc.screen.value)" style="background-color:hotpink; color:white;"></td>
+                    <td><input type="button" value="+" class="button button-op" onclick="sciCalc.screen.value += '+'"></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+  
+
+    <script>
+        function showHistory() {
+            var current = document.sciCalc.screen.value;
+            document.getElementById('log').innerHTML += "<br>" + current;
+        }
+        
+    </script>
+
+</body>
+</html>
